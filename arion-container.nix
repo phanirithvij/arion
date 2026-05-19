@@ -11,6 +11,7 @@ let
           services.postgresql-container = {
             nixos.useSystemd = true;
             nixos.configuration = {
+              system.disableInstallerTools = true;
               systemd.oomd.enable = false;
               boot.tmp.useTmpfs = true;
               networking.useDHCP = false;
