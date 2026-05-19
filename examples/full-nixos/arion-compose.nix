@@ -2,6 +2,7 @@
   project.name = "full-nixos";
   services.webserver = { pkgs, lib, ... }: {
     nixos.useSystemd = true;
+    nixos.configuration.systemd.oomd.enable = false;
     nixos.configuration.boot.tmp.useTmpfs = true;
     nixos.configuration.networking.useDHCP = false;
     nixos.configuration.services.nginx.enable = true;
