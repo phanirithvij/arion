@@ -1,24 +1,9 @@
 let
-  pkgs = import <nixpkgs> {
-    overlays = [
-      (_final: prev: {
-        python3 = prev.python3Minimal;
-      })
-    ];
-  };
+  pkgs = import <nixpkgs> { };
   arionEval = import ./src/nix/eval-composition.nix {
     inherit pkgs;
     uid = "1000";
     modules = [
-      /*
-        {
-            nixpkgs.overlays = [
-              (_final: prev: {
-                python3 = prev.python3Minimal;
-              })
-            ];
-        }
-      */
       (
         { lib, pkgs, ... }:
         {
@@ -52,6 +37,5 @@ let
   };
 in
 arionEval
-#.config
-# .out.dockerComposeYaml
+#arionEval.config.out.dockerComposeYaml
 #arionEval.config.services.postgresql-container.build.image
