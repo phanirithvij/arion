@@ -11,7 +11,7 @@
     nixos.configuration.system.nssModules = lib.mkForce [];
     nixos.configuration.systemd.services.nginx.serviceConfig.AmbientCapabilities = 
       lib.mkForce [ "CAP_NET_BIND_SERVICE" ];
-    service.useHostStore = true;
+    service.useHostStore = false;
     service.ports = [
       "8000:80" # host:container
     ];
