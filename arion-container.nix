@@ -12,6 +12,7 @@ let
             nixos.useSystemd = true;
             nixos.configuration = {
               system.disableInstallerTools = true;
+              system.switch.enable = false;
               systemd.oomd.enable = false;
               boot.tmp.useTmpfs = true;
               networking.useDHCP = false;
